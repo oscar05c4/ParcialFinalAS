@@ -1,0 +1,53 @@
+# Definición de Tipos de Entidades
+type Producto {
+    id: ID!
+    nombre: String!
+    descripcion: String
+    precioUnitario: Float!
+    categoria: String
+}
+
+type Almacen {
+    id: ID!
+    nombre: String!
+    direccion: String!
+}
+
+# Tipo para la respuesta del inventario (InventarioItem en el esquema)
+type Inventario {
+    id: ID!
+    cantidadStock: Int!
+    producto: Producto!
+    almacen: Almacen!
+}
+
+# Tipos de Entrada (DTOs)
+input ProductoInput {
+    nombre: String!
+    descripcion: String
+    precioUnitario: Float!
+    categoria: String
+}
+
+input AlmacenInput {
+    id: ID
+    nombre: String
+    direccion: String
+}
+
+input RegistroInput {
+    producto: ProductoInput!
+    almacen: AlmacenInput!
+    cantidadInicial: Int!
+}
+
+# Definición de Queries y Mutations
+type Query {
+    # 1. Consulta de Inventario por Sede de Almacén
+    inventarioPorSede(almacenId: ID!): [Inventario!]!
+}
+
+type Mutation {
+    # 2. Registro de Productos en el Inventario
+    registrarProductoEnAlmacen(input: RegistroInput!): Inventario!
+}
